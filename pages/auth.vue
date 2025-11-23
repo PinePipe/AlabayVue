@@ -10,7 +10,7 @@ definePageMeta({
 
     <div class="auth-box">
       <div class="Register">
-        <a href="#">ЗАРЕГИСТРИРОВАТЬСЯ</a>
+        <nuxt-link to="/register">зарегестрироваться</nuxt-link>
       </div>
       
       <input type="text" placeholder="Ваш логин" class="input user">
@@ -61,7 +61,7 @@ definePageMeta({
   justify-content: flex-end;
   align-items: center;
   color: white;
-  font-size: 18px;
+  font-size: 20px;
   text-align: center;
   margin: 0;
   text-shadow: none;
@@ -80,6 +80,11 @@ definePageMeta({
   position: relative;
   box-shadow: none;
   font-size: larger;
+}
+
+.input::placeholder {
+  color: white; /* Белый цвет текста плейсхолдера */
+  opacity: 0.5;   /* Убираем прозрачность, чтобы текст был четким */
 }
 
 .input.user {
@@ -107,13 +112,16 @@ definePageMeta({
 }
 
 .forgot {
-  font-size: 18px;
-  text-align: center;
+  width: auto;
+  height: auto;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
   color: white;
-  opacity: 0.8;
-  text-decoration: none;
-  margin-left: auto;
-  margin-right: 30px;
+  font-size: 20px;
+  text-align: center;
+  margin: 0;
   text-shadow: none;
+  text-decoration: none;
 }
 </style>
