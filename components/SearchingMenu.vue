@@ -17,7 +17,9 @@
       </form>
     </div>
     <div class="profile">
-        <img src="../assets/images/profile.svg" alt="профиль" />
+      <nuxt-link to="/auth" class="navButton" active-class="active" exact>
+        <img src="../assets/images/profile.svg" alt="профиль" class="profileIcon" />
+      </nuxt-link>
     </div>
   </div>
 </template>
@@ -46,6 +48,29 @@ const onSearchSubmit = () => {
   padding: 20px;
   box-sizing: border-box;
   position: relative;
+}
+
+.profileIcon {
+  width: 96px;
+  height: 96px;
+  display: block;
+}
+
+.navButton {
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0 8px;
+  background-color: white;
+  border-radius: 34px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+}
+
+.navButton.active {
+  background-color: #DBDFD0;
+  color: black;
 }
   
 .searchingMenu::after {
@@ -118,4 +143,11 @@ const onSearchSubmit = () => {
   width: 96px;
   height: 96px;
 }
+
+.profile .navButton {
+  padding: 0;    /* фиксируем выравнивание */
+  background: none;
+  border-radius: 0;
+}
+
 </style>

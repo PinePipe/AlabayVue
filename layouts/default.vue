@@ -13,7 +13,10 @@
         </form>
       </div>
       <div class="profile">
-        <img src="../assets/images/profile.svg" alt="Профиль">
+        <nuxt-link to="/auth">
+          <img src="../assets/images/profile.svg" alt="Профиль">
+        </nuxt-link>
+        
       </div>
     </div>
 
