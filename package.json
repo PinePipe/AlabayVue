@@ -12,7 +12,10 @@
   "dependencies": {
     "axios": "^1.7.9",
     "express": "^4.21.2",
+    "mysql": "^2.18.1",
+    "mysql2": "^3.15.3",
     "nuxt": "^3.14.1592",
+    "pg": "^8.16.3",
     "vue": "latest",
     "vue-router": "latest"
   },

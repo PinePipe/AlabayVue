@@ -2,25 +2,64 @@
   <div class="register-wrapper">
     <img src="../assets/images/logo_vhoda.svg" alt="Фон" class="logoRegisterImage" />
     <div class="register-box">
+      <input type="text" v-model="name" placeholder="ВАШЕ ИМЯ" class="input name">
+      <input type="text" v-model="surName" placeholder="ВАША ФАМИЛИЯ" class="input surName">
+      <input type="text" v-model="login" placeholder="ПРИДУМАЙТЕ ЛОГИН" class="input login">
+      <input type="password" v-model="createPassword" placeholder="СОЗДАЙТЕ ПАРОЛЬ" class="input createPassword">
+      <input type="password" v-model="confirmPassword" placeholder="ПОДТВЕРДИТЕ ПАРОЛЬ" class="input confirmPassword">
+      <input type="email" v-model="Mail" placeholder="ВВЕДИТЕ ПОЧТУ" class="input Mail">
 
-        <input type="name" placeholder="ВАШЕ ИМЯ" class="input name">
-        <input type="surName" placeholder="ВАША ФАМИЛИЯ" class="input surName">
-        <input type="login" placeholder="ПРИДУМАЙТЕ ЛОГИН" class="input login">
-        <input type="createPassword" placeholder="СОЗДАЙТЕ ПАРОЛЬ" class="input createPassword">
-        <input type="confirmPassword" placeholder="ПОДТВЕРДИТЕ ПАРОЛЬ" class="input confirmPassword">
-        <input type="mail" placeholder="ВВЕДИТЕ ПОЧТУ" class="input Mail">
+      <button @click="register" class="btn">ЗАРЕГИСТРИРОВАТЬСЯ</button>
 
-        <button class="btn">ЗАРЕГИСТРИРОВАТЬСЯ</button>
-
-        <a class="haveAccount" href="#">У МЕНЯ УЖЕ ЕСТЬ АККАУНТ</a>
+      <a class="haveAccount" href="#">У МЕНЯ УЖЕ ЕСТЬ АККАУНТ</a>
     </div>
   </div>
 </template>
 
 <script setup>
 definePageMeta({
-  layout: 'auth',
-})
+  layout: 'auth'
+});
+
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+
+const name = ref('');
+const surName = ref('');
+const login = ref('');
+const createPassword = ref('');
+const confirmPassword = ref('');
+const Mail = ref('');
+const router = useRouter();
+
+const register = async () => {
+  try {
+    const response = await fetch('/api/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: name.value,
+        surName: surName.value,
+        login: login.value,
+        createPassword: createPassword.value,
+        confirmPassword: confirmPassword.value,
+        Mail: Mail.value,
+      }),
+    });
+
+    const data = await response.json();
+    alert(data.message);
+
+    router.push({
+      path: '/account',
+      query: { name: name.value, surName: surName.value, login: login.value, Mail: Mail.value }
+    });
+  } catch (error) {
+    console.error('Ошибка при регистрации:', error);
+  }
+};
 </script>
 
 <style scoped>
@@ -69,8 +108,8 @@ definePageMeta({
 }
 
 .input::placeholder {
-  color: white; /* Белый цвет текста плейсхолдера */
-  opacity: 0.5;   /* Убираем прозрачность, чтобы текст был четким */
+  color: white;
+  opacity: 0.5;
 }
 
 .input.name {
