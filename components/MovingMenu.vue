@@ -5,6 +5,7 @@
     <nuxt-link to="/goods" class="navButton" active-class="active">Кухня</nuxt-link>
     <nuxt-link to="/aboutUs" class="navButton" active-class="active">О нас</nuxt-link>
     <nuxt-link to="/support" class="navButton" active-class="active">Поддержка</nuxt-link>
+    <nuxt-link to="/help" class="navButton" active-class="active">Пожертвования</nuxt-link>
   </div>
 </template>
 
